@@ -4,6 +4,9 @@
 .idea/
 .vscode/
 
+.env
+backend/.env
+
 # Dependencies
 node_modules/
 /node_modules
