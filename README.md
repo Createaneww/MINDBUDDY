@@ -6,14 +6,14 @@ An advanced AI-powered Mental Wellness & Emotional Recovery Platform designed to
 
 # 🌟 Project Vision
 
-MindSpace is designed as:
+MindBuddy is designed as:
 
 > “An AI-guided emotional wellness ecosystem that understands emotional patterns, generates personalized recovery journeys, tracks progress over time, and provides intelligent wellness insights.”
 
 Instead of:
 ❌ Random mental health features
 
-MindSpace creates:
+MindBuddy creates:
 ✅ A connected healing journey
 
 ---
@@ -59,7 +59,7 @@ Example:
 
 ## 3️⃣ Personalized Recovery Journey
 
-MindSpace intelligently maps users into personalized recovery flows.
+MindBuddy intelligently maps users into personalized recovery flows.
 
 ### Anxiety Recovery Path
 - Breathing exercises
@@ -161,7 +161,7 @@ A safe anonymous emotional support space where users can:
 
 ## 🔟 Specialist Recommendations
 
-If emotional risks remain elevated, MindSpace recommends:
+If emotional risks remain elevated, MindBuddy recommends:
 - Psychiatrists
 - Therapists
 - Counselors
@@ -208,7 +208,7 @@ Includes:
 
 # 🔐 Authentication System
 
-MindSpace includes:
+MindBuddy includes:
 - User Registration
 - Login/Signup Modal
 - JWT Authentication
@@ -279,7 +279,7 @@ Specialist Recommendations
 
 # 🎨 UI/UX Highlights
 
-MindSpace follows a premium wellness-focused design system:
+MindBuddy follows a premium wellness-focused design system:
 - Glassmorphism UI
 - Soft gradients
 - Calming wellness color palette
@@ -366,7 +366,7 @@ Users can download:
 
 # ⚠️ Disclaimer
 
-MindSpace is designed for:
+MindBuddy is designed for:
 - Emotional wellness awareness
 - Self-care guidance
 - Recovery tracking
@@ -393,7 +393,7 @@ It is NOT a replacement for:
 
 # ❤️ Built With Purpose
 
-MindSpace was created to transform traditional mental health tools into a connected emotional healing ecosystem powered by AI.
+MindBuddy was created to transform traditional mental health tools into a connected emotional healing ecosystem powered by AI.
 
 The platform focuses on:
 - Emotional understanding
