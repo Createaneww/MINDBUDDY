@@ -1,4 +1,4 @@
-# 🧠 MindSpace — AI-Guided Mental Wellness Platform
+# 🧠 MindBuddy — AI-Guided Mental Wellness Platform
 
 An advanced AI-powered Mental Wellness & Emotional Recovery Platform designed to guide users through a complete emotional healing journey instead of providing disconnected mental health tools. Built using React, Express, AI-driven emotional analysis, and real-time wellness tracking.
 
