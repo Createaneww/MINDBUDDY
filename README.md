@@ -1,269 +1,409 @@
-<<<<<<< HEAD
-# MindSpace - Mental Health Support Web Application
+# 🧠 MindSpace — AI-Guided Mental Wellness Platform
 
-A comprehensive, production ready mental health support platform built with React, featuring AI-powered tools, tracking features, and anonymous community chat.
-
-## 🌟 Features
-
-### 1. **Landing Page**
-- Modern hero section with motivational content
-- Feature showcase grid
-- User testimonials
-- Responsive design with glassmorphism effects
-
-### 2. **Text Summary & Analysis**
-- AI-powered text summarization
-- Sentiment analysis (Positive, Negative, Neutral)
-- Key points extraction
-- Real-time processing with loading animations
-
-### 3. **Text to Video Generator**
-- Multi-step video generation workflow
-- Automatic text summarization
-- Video creation with placeholder content
-- Download functionality
-
-### 4. **Face Emotion Tracker**
-- Real-time facial emotion detection using face-api.js
-- Webcam integration
-- Emotion percentages (Happy, Sad, Angry, Fearful, Disgusted, Surprised, Neutral)
-- Historical emotion tracking with charts
-- LocalStorage persistence
-
-### 5. **Resources Page**
-- Curated mental health resources
-- Search functionality
-- Category filtering (Articles, Videos, Guides)
-- External links to trusted sources
-
-### 6. **Specialist Contact**
-- Directory of mental health professionals
-- Specialist profiles with expertise, ratings, and pricing
-- Request callback modal
-- Availability status
-
-### 7. **Mood Tracker**
-- Daily mood logging with emoji selection
-- Notes and reflections
-- Mood timeline chart using Recharts
-- Filter by date range (7, 30, 90 days)
-- LocalStorage persistence
-
-### 8. **Habit Tracker**
-- Create custom habits
-- Daily habit completion tracking
-- Streak counter
-- Completion rate calculation
-- LocalStorage persistence
-
-### 9. **Anonymous Chat**
-- Real-time chat using Firebase Realtime Database
-- Auto-generated anonymous usernames
-- Message timestamps
-- Safe, judgment-free community space
-
-## 🛠️ Tech Stack
-
-- **Frontend Framework:** React 19
-- **Styling:** Tailwind CSS
-- **UI Components:** Shadcn/UI (Radix UI)
-- **Animations:** Framer Motion
-- **Charts:** Recharts
-- **Face Detection:** face-api.js
-- **Real-time Database:** Firebase Realtime Database
-- **Routing:** React Router v7
-- **Notifications:** Sonner
-- **Storage:** LocalStorage (for offline features)
-
-## 🚀 Installation & Setup
-
-### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn
-- Firebase account (for chat feature)
-
-### Step 1: Install Dependencies
-
-```bash
-cd /app/frontend
-yarn install
-```
-
-### Step 2: Configure Firebase (For Chat Feature)
-
-1. Go to [Firebase Console](https://console.firebase.google.com/)
-2. Create a new project
-3. Enable Realtime Database
-4. Copy your Firebase configuration
-5. Update `/app/frontend/src/firebase/config.js` with your credentials:
-
-```javascript
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "your-app.firebaseapp.com",
-  databaseURL: "https://your-app-default-rtdb.firebaseio.com",
-  projectId: "your-app",
-  storageBucket: "your-app.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:abcdef123456"
-};
-```
-
-### Step 3: Download Face Detection Models
-
-For the Face Emotion Tracker to work, download the face-api.js models:
-
-```bash
-cd /app/frontend/public
-mkdir models
-cd models
-
-# Download the required models
-wget https://raw.githubusercontent.com/justadudewhohacks/face-api.js/master/weights/tiny_face_detector_model-weights_manifest.json
-wget https://raw.githubusercontent.com/justadudewhohacks/face-api.js/master/weights/tiny_face_detector_model-shard1
-wget https://raw.githubusercontent.com/justadudewhohacks/face-api.js/master/weights/face_expression_model-weights_manifest.json
-wget https://raw.githubusercontent.com/justadudewhohacks/face-api.js/master/weights/face_expression_model-shard1
-```
-
-Or manually download from: [face-api.js models](https://github.com/justadudewhohacks/face-api.js/tree/master/weights)
-
-### Step 4: Start Development Server
-
-```bash
-cd /app/frontend
-yarn start
-```
-
-The app will open at `http://localhost:3000`
-
-## 🏛️ Project Structure
-
-```
-/app/frontend/
-├── public/
-│   ├── models/              # face-api.js models
-│   └── index.html
-├── src/
-│   ├── components/
-│   │   ├── ui/              # Shadcn UI components
-│   │   ├── Navbar.jsx
-│   │   └── Footer.jsx
-│   ├── pages/
-│   │   ├── Landing.jsx
-│   │   ├── TextSummary.jsx
-│   │   ├── VideoGenerator.jsx
-│   │   ├── FaceEmotion.jsx
-│   │   ├── Resources.jsx
-│   │   ├── Specialists.jsx
-│   │   ├── MoodTracker.jsx
-│   │   ├── HabitTracker.jsx
-│   │   └── Chat.jsx
-│   ├── hooks/
-│   │   ├── useLocalStorage.js
-│   │   └── useTheme.js
-│   ├── utils/
-│   │   └── dummyApis.js
-│   ├── firebase/
-│   │   └── config.js
-│   ├── App.js
-│   ├── App.css
-│   ├── index.js
-│   └── index.css
-├── package.json
-└── tailwind.config.js
-```
-
-## 🎨 Design Features
-
-- **Color Palette:** Calming blues, purples, and teals
-- **Typography:** Playfair Display (headings) + Inter (body)
-- **Effects:**
-  - Glassmorphism cards with backdrop blur
-  - Smooth gradient backgrounds
-  - Rounded-2xl corners
-  - Subtle hover animations
-  - Framer Motion page transitions
-- **Dark Mode:** Full theme toggle support
-- **Responsive:** Mobile, tablet, and desktop optimized
-
-## 🔧 Dummy APIs
-
-The app uses dummy API functions for demonstration:
-- `generateSummary()` - Text summarization
-- `analyzeSentiment()` - Sentiment analysis
-- `extractKeyPoints()` - Key points extraction
-- `generateVideo()` - Video generation
-
-These can be replaced with real API integrations by updating `/app/frontend/src/utils/dummyApis.js`
-
-## 📦 Deployment
-
-### Netlify
-
-1. Build the project:
-```bash
-cd /app/frontend
-yarn build
-```
-
-2. Deploy the `build` folder to Netlify
-3. Update Firebase configuration with production settings
-
-### Vercel
-
-1. Install Vercel CLI:
-```bash
-npm i -g vercel
-```
-
-2. Deploy:
-```bash
-cd /app/frontend
-vercel
-```
-
-## ✅ Features Checklist
-
-- ✅ Landing Page with hero section
-- ✅ Text Summary & Analysis
-- ✅ Text to Video Generator
-- ✅ Face Emotion Tracker
-- ✅ Mental Health Resources
-- ✅ Specialist Contact Directory
-- ✅ Mood Tracker with charts
-- ✅ Habit Tracker with streaks
-- ✅ Anonymous Chat (Firebase)
-- ✅ Light/Dark Mode Toggle
-- ✅ Responsive Design
-- ✅ LocalStorage Persistence
-- ✅ Framer Motion Animations
-- ✅ Premium UI/UX
-
-
-## 📝 Notes
-
-- All offline features use LocalStorage
-- Face detection requires webcam access
-- Chat requires Firebase configuration
-- Models for face-api.js need to be downloaded separately
-- All APIs are modular and can be replaced with real implementations
-
-## 💬 Support
-
-For mental health emergencies:
-- **National Suicide Prevention Lifeline:** 1-800-273-8255
-- **Crisis Text Line:** Text HOME to 741741
-- **International Association for Suicide Prevention:** https://www.iasp.info/resources/Crisis_Centres/
-
-## 💙 Made with Care
-
-This application is designed to support mental wellness. Remember: you're not alone, and it's okay to ask for help.
+An advanced AI-powered Mental Wellness & Emotional Recovery Platform designed to guide users through a complete emotional healing journey instead of providing disconnected mental health tools. Built using React, Express, AI-driven emotional analysis, and real-time wellness tracking.
 
 ---
 
-**License:** MIT  
-**Version:** 1.0.0  
-**Last Updated:** 2025
-=======
-# MindSpace
->>>>>>> 220f3e3c20977a8a6904e4697104b00d7557980b
+# 🌟 Project Vision
+
+MindSpace is designed as:
+
+> “An AI-guided emotional wellness ecosystem that understands emotional patterns, generates personalized recovery journeys, tracks progress over time, and provides intelligent wellness insights.”
+
+Instead of:
+❌ Random mental health features
+
+MindSpace creates:
+✅ A connected healing journey
+
+---
+
+# 🚀 Core Features
+
+## 1️⃣ AI Mental Wellness Assessment
+
+Users complete a structured emotional assessment that analyzes:
+
+- Sleep quality
+- Stress level
+- Anxiety indicators
+- Overthinking patterns
+- Emotional fatigue
+- Lifestyle habits
+- Work/Study pressure
+
+The AI system generates:
+- Stress Score
+- Anxiety Score
+- Emotional Fatigue
+- Burnout Risk
+- Emotional Stability
+
+---
+
+## 2️⃣ AI Wellness Report
+
+After assessment, the platform generates a professional AI-powered emotional report including:
+
+- Current mental state
+- Emotional risk level
+- Main emotional triggers
+- AI wellness observations
+- Personalized recovery suggestions
+
+Example:
+
+> “Moderate stress and emotional exhaustion detected due to workload and inconsistent sleep patterns.”
+
+---
+
+## 3️⃣ Personalized Recovery Journey
+
+MindSpace intelligently maps users into personalized recovery flows.
+
+### Anxiety Recovery Path
+- Breathing exercises
+- Meditation videos
+- Anonymous support chat
+
+### Burnout Recovery Path
+- Productivity balance guidance
+- Stress management activities
+- Recovery routines
+
+### Emotional Fatigue Recovery
+- Journaling prompts
+- Emotion tracking
+- Wellness recommendations
+
+---
+
+## 4️⃣ Real-Time Face Emotion Tracker
+
+AI-powered facial emotion analysis using webcam integration.
+
+Detects:
+- Stress
+- Sadness
+- Fatigue
+- Happiness
+- Emotional fluctuations
+
+Used for:
+- Emotional trend analysis
+- Recovery tracking
+- AI wellness insights
+
+---
+
+## 5️⃣ Daily Emotional Check-In
+
+Users can log:
+- Mood
+- Anxiety level
+- Energy level
+- Emotional notes
+
+The platform tracks emotional consistency over time.
+
+---
+
+## 6️⃣ Emotional Tracking Dashboard
+
+Interactive dashboards visualize:
+- Stress trends
+- Mood progression
+- Sleep quality
+- Emotional growth
+- Anxiety changes
+
+AI-generated insights like:
+
+> “Stress indicators reduced by 12% this week.”
+
+---
+
+## 7️⃣ AI Journal + Emotion Summary
+
+Users write emotional journals.
+
+AI analyzes:
+- Repeated emotional triggers
+- Emotional patterns
+- Negative thought frequency
+- Emotional awareness growth
+
+Example:
+
+> “You frequently mentioned academic pressure and sleep imbalance.”
+
+---
+
+## 8️⃣ AI Wellness Video Recommendations
+
+AI recommends personalized wellness content based on emotional condition:
+- Stress relief
+- Breathing exercises
+- Meditation
+- Sleep recovery
+- Confidence building
+
+---
+
+## 9️⃣ Anonymous Support Chat
+
+A safe anonymous emotional support space where users can:
+- Express emotions freely
+- Interact anonymously
+- Access AI companion support
+
+---
+
+## 🔟 Specialist Recommendations
+
+If emotional risks remain elevated, MindSpace recommends:
+- Psychiatrists
+- Therapists
+- Counselors
+- Mental health specialists
+
+Based on emotional patterns and AI analysis.
+
+---
+
+## 1️⃣1️⃣ Weekly Progress & Improvement Reports
+
+Every 7 days the platform generates:
+
+📄 AI-powered progress reports
+
+Includes:
+- Stress reduction analysis
+- Emotional growth
+- Mood improvement
+- Sleep quality trends
+- Face emotion insights
+- Recovery consistency
+
+---
+
+## 1️⃣2️⃣ Final AI Wellness Conclusion
+
+The system aggregates ALL user interactions and generates a final emotional wellness conclusion report using:
+
+- Assessment data
+- Face emotion tracking
+- Emotional journals
+- Daily check-ins
+- Recovery activities
+- AI wellness insights
+
+Includes:
+- Emotional journey summary
+- Wellness analytics
+- Specialist consultation suggestions
+- Downloadable PDF report
+
+---
+
+# 🔐 Authentication System
+
+MindSpace includes:
+- User Registration
+- Login/Signup Modal
+- JWT Authentication
+- Persistent Sessions
+- Protected Routes
+- Personalized User Data
+
+Assessment forms automatically prefill user information from authenticated sessions.
+
+---
+
+# 🧭 Complete User Flow
+
+Landing Page  
+↓  
+Authentication  
+↓  
+Mental Wellness Assessment  
+↓  
+AI Emotional Analysis  
+↓  
+AI Wellness Report  
+↓  
+Personalized Recovery Journey  
+↓  
+Daily Emotional Tracking  
+↓  
+Face Emotion Monitoring  
+↓  
+Journal + AI Summary  
+↓  
+Weekly Progress Reports  
+↓  
+Final AI Wellness Conclusion  
+↓  
+Specialist Recommendations  
+
+---
+
+# 🛠️ Tech Stack
+
+## Frontend
+- React.js
+- Tailwind CSS
+- Framer Motion
+- Recharts
+- React Router
+- Axios
+- Lucide React Icons
+
+---
+
+## Backend
+- Node.js
+- Express.js
+- JWT Authentication
+- bcrypt.js
+
+---
+
+## AI & Tracking
+- Rule-Based AI Wellness Engine
+- Sentiment Analysis
+- Face Emotion Detection
+- Emotional Trend Analysis
+
+---
+
+# 🎨 UI/UX Highlights
+
+MindSpace follows a premium wellness-focused design system:
+- Glassmorphism UI
+- Soft gradients
+- Calming wellness color palette
+- Smooth animations
+- Responsive layouts
+- Emotion-focused experience
+
+---
+
+# 📂 Project Structure
+
+```text
+frontend/
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── context/
+│   ├── hooks/
+│   ├── utils/
+│   ├── services/
+│   └── assets/
+│
+backend/
+│
+├── routes/
+├── controllers/
+├── middleware/
+├── models/
+├── utils/
+└── server.js
+```
+
+---
+
+# ⚙️ Installation
+
+## Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Runs on:
+`http://localhost:3000`
+
+---
+
+## Backend Setup
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+Runs on:
+`http://localhost:5000`
+
+---
+
+# 🔑 Environment Variables
+
+Create `.env` inside backend:
+
+```env
+PORT=5000
+JWT_SECRET=your_secret_key
+MONGO_URI=your_database_url
+```
+
+---
+
+# 📄 Downloadable Reports
+
+Users can download:
+- AI Wellness Reports
+- Weekly Progress Reports
+- Final Emotional Wellness Conclusion PDF
+
+---
+
+# ⚠️ Disclaimer
+
+MindSpace is designed for:
+- Emotional wellness awareness
+- Self-care guidance
+- Recovery tracking
+- AI-assisted emotional insights
+
+It is NOT a replacement for:
+- Professional psychiatric diagnosis
+- Emergency medical services
+- Clinical mental health treatment
+
+---
+
+# 🔮 Future Enhancements
+
+- Real AI/ML emotional prediction models
+- Voice emotion analysis
+- Therapist appointment booking
+- Wearable device integration
+- Mobile application
+- AI crisis detection system
+- Personalized meditation generation
+
+---
+
+# ❤️ Built With Purpose
+
+MindSpace was created to transform traditional mental health tools into a connected emotional healing ecosystem powered by AI.
+
+The platform focuses on:
+- Emotional understanding
+- Recovery guidance
+- Intelligent tracking
+- Long-term wellness support
+
+---
+
+# 💙 Final Thought
+
+> “Mental wellness is not a single report.  
+> It is a journey of awareness, recovery, and emotional growth.”
